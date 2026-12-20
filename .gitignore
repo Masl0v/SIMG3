@@ -1,0 +1,13 @@
+# local build products
+/mac/maccap_vt
+/GogglesStream.app/
+tools/.venv/
+__pycache__/
+*.pyc
+
+# run-time clutter
+*.log
+.DS_Store
+
+# release build products
+/dist/

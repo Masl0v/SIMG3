@@ -1,0 +1,33 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Mac assets
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            tools/release.sh "${GITHUB_REF_NAME#v}"
+          else
+            tools/release.sh dev
+          fi
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/GogglesStream.app.zip dist/SIMG3-macos.zip \
+            --title "SIMG3 $GITHUB_REF_NAME" \
+            --notes-file docs/RELEASE_NOTES.md
