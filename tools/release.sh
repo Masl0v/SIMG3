@@ -42,18 +42,21 @@ trap 'rm -rf "$STAGE"' EXIT
 
 # Runtime-only bundle.  The corresponding source stays in the repository; the
 # generated SOURCE.txt points at the exact commit.
-mkdir -p "$STAGE/SIMG3/mac" "$STAGE/SIMG3/g3" "$STAGE/SIMG3/tools" "$STAGE/SIMG3/LICENSES"
-cp -p "$ROOT/README.md" "$ROOT/README_EN.md" "$ROOT/LICENSE" "$ROOT/NOTICE" \
+mkdir -p "$STAGE/SIMG3/mac" "$STAGE/SIMG3/g3" "$STAGE/SIMG3/tools" "$STAGE/SIMG3/LICENSES" \
+         "$STAGE/SIMG3/docs"
+cp -p "$ROOT/README.md" "$ROOT/README_RU.md" "$ROOT/LICENSE" "$ROOT/NOTICE" \
       "$ROOT/THIRD_PARTY_NOTICES.md" "$ROOT/mirror.sh" "$STAGE/SIMG3/"
+cp -p "$ROOT/docs/screenshot-uncrashed.jpg" "$ROOT/docs/RELEASE_NOTES.md" "$STAGE/SIMG3/docs/"
 cp -p "$ROOT/mac/maccap_vt" "$STAGE/SIMG3/mac/maccap_vt"
 cp -p "$ROOT/g3/g3live.bin" "$ROOT/g3/libfake_inotify.so" \
       "$ROOT/g3/liblogshim.so" "$ROOT/g3/uialpha" "$STAGE/SIMG3/g3/"
 cp -p "$ROOT/tools/enable_adb.py" "$ROOT/tools/requirements.txt" "$STAGE/SIMG3/tools/"
 cp -p "$ROOT/LICENSES/GPL-3.0.txt" "$STAGE/SIMG3/LICENSES/"
 ditto "$ROOT/GogglesStream.app" "$STAGE/SIMG3/GogglesStream.app"
-chmod 644 "$STAGE/SIMG3/README.md" "$STAGE/SIMG3/README_EN.md" \
+chmod 644 "$STAGE/SIMG3/README.md" "$STAGE/SIMG3/README_RU.md" \
           "$STAGE/SIMG3/LICENSE" "$STAGE/SIMG3/NOTICE" \
           "$STAGE/SIMG3/THIRD_PARTY_NOTICES.md" \
+          "$STAGE/SIMG3/docs/screenshot-uncrashed.jpg" \
           "$STAGE/SIMG3/tools/requirements.txt" \
           "$STAGE/SIMG3/g3/libfake_inotify.so" "$STAGE/SIMG3/g3/liblogshim.so" \
           "$STAGE/SIMG3/LICENSES/GPL-3.0.txt"
